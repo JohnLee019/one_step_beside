@@ -1,0 +1,23 @@
+[project]
+name = "study-helper-agent"
+version = "0.1.0"
+description = "막혔을 때와 집중을 잃었을 때만 돕는 학습 보조 에이전트 (LangChain Personal Agent Hackathon)"
+requires-python = ">=3.11"
+dependencies = [
+    "deepagents",
+    "langchain-google-genai",
+    "langgraph",
+    "python-dotenv",
+    "pydantic>=2",
+    "fastapi",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+# Windows 앱 제어 정책이 새 네이티브 모듈 meteorjson을 차단하므로,
+# 아직 orjson을 쓰는 버전으로 고정한다.
+constraint-dependencies = ["langgraph-sdk<0.4.16", "langsmith<0.16.11"]

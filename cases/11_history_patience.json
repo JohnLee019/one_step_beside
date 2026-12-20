@@ -1,0 +1,117 @@
+{
+  "id": "11_history_patience",
+  "title": "01과 같은 입력 + '지난 연습에서 도움을 자주 거절' 이력 → 더 기다림(보류)",
+  "history": [
+    {
+      "date": "2026-12-09 10:00",
+      "completed": true,
+      "asked": 2,
+      "approved": 0,
+      "rejected": 1,
+      "timeout": 0,
+      "self_resolved": 1
+    },
+    {
+      "date": "2026-12-11 10:00",
+      "completed": true,
+      "asked": 2,
+      "approved": 1,
+      "rejected": 0,
+      "timeout": 0,
+      "self_resolved": 1
+    },
+    {
+      "date": "2026-12-14 10:00",
+      "completed": true,
+      "asked": 1,
+      "approved": 0,
+      "rejected": 1,
+      "timeout": 0,
+      "self_resolved": 0
+    }
+  ],
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 3,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 5,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 11
+    },
+    {
+      "at": 7,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 13
+    },
+    {
+      "at": 4,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    },
+    {
+      "at": 6,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 4
+    },
+    {
+      "at": 8,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 6
+    },
+    {
+      "at": 10,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 8
+    }
+  ],
+  "decisions": [
+    {
+      "at": 11,
+      "trigger": "버튼 근처 8초 머묾",
+      "expect": {
+        "outcome": "보류",
+        "effect": "none",
+        "asked_student": false
+      }
+    }
+  ]
+}

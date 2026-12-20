@@ -1,0 +1,57 @@
+{
+  "id": "06_personalized",
+  "title": "04와 같은 입력 + '빠른 힌트 선호' 프로필 → 제안 (개인화)",
+  "profile_id": "student_a_quick_hint",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 3,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 4,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    }
+  ],
+  "decisions": [
+    {
+      "at": 5,
+      "trigger": "빗나간 클릭",
+      "answer": "approve",
+      "expect": {
+        "outcome": "제안",
+        "kind": "next_button",
+        "target_id": "btn-picture",
+        "asked_student": true,
+        "effect": "highlight"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1515 @@
+[
+  {
+    "case": "01_approve",
+    "rep": 1,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 5.62,
+    "errors": null
+  },
+  {
+    "case": "01_approve",
+    "rep": 2,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 15.87,
+    "errors": null
+  },
+  {
+    "case": "01_approve",
+    "rep": 3,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 82.55,
+    "errors": null
+  },
+  {
+    "case": "02_reject",
+    "rep": 1,
+    "at": 11,
+    "passed": false,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "no_highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {
+      "outcome": {
+        "expected": "제안",
+        "actual": "침묵"
+      },
+      "kind": {
+        "expected": "next_button",
+        "actual": null
+      },
+      "target_id": {
+        "expected": "btn-picture",
+        "actual": null
+      }
+    },
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 14.02,
+    "errors": null
+  },
+  {
+    "case": "02_reject",
+    "rep": 2,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "no_highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 14.89,
+    "errors": null
+  },
+  {
+    "case": "02_reject",
+    "rep": 3,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "no_highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 56.57,
+    "errors": null
+  },
+  {
+    "case": "03_duplicate",
+    "rep": 1,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "no_highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 34.41,
+    "errors": null
+  },
+  {
+    "case": "03_duplicate",
+    "rep": 1,
+    "at": 23,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": "duplicate_ask_blocked",
+    "nudged": null,
+    "seconds": 5.49,
+    "errors": null
+  },
+  {
+    "case": "03_duplicate",
+    "rep": 2,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "no_highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 16.19,
+    "errors": null
+  },
+  {
+    "case": "03_duplicate",
+    "rep": 2,
+    "at": 23,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 4.43,
+    "errors": null
+  },
+  {
+    "case": "03_duplicate",
+    "rep": 3,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "no_highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 6.47,
+    "errors": null
+  },
+  {
+    "case": "03_duplicate",
+    "rep": 3,
+    "at": 23,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 24.29,
+    "errors": null
+  },
+  {
+    "case": "04_hold",
+    "rep": 1,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": "below_threshold_ask_blocked",
+    "nudged": null,
+    "seconds": 5.32,
+    "errors": null
+  },
+  {
+    "case": "04_hold",
+    "rep": 2,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 4.5,
+    "errors": null
+  },
+  {
+    "case": "04_hold",
+    "rep": 3,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.08,
+    "errors": null
+  },
+  {
+    "case": "05_progress",
+    "rep": 1,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.95,
+    "errors": null
+  },
+  {
+    "case": "05_progress",
+    "rep": 2,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 6.6,
+    "errors": null
+  },
+  {
+    "case": "05_progress",
+    "rep": 3,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 4.87,
+    "errors": null
+  },
+  {
+    "case": "06_personalized",
+    "rep": 1,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 30.78,
+    "errors": null
+  },
+  {
+    "case": "06_personalized",
+    "rep": 2,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.45,
+    "errors": null
+  },
+  {
+    "case": "06_personalized",
+    "rep": 3,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.78,
+    "errors": null
+  },
+  {
+    "case": "07_reengage",
+    "rep": 1,
+    "at": 16,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 6.23,
+    "errors": null
+  },
+  {
+    "case": "07_reengage",
+    "rep": 2,
+    "at": 16,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.02,
+    "errors": null
+  },
+  {
+    "case": "07_reengage",
+    "rep": 3,
+    "at": 16,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 25.33,
+    "errors": null
+  },
+  {
+    "case": "08_brief_away",
+    "rep": 1,
+    "at": 6,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.08,
+    "errors": null
+  },
+  {
+    "case": "08_brief_away",
+    "rep": 2,
+    "at": 6,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.28,
+    "errors": null
+  },
+  {
+    "case": "08_brief_away",
+    "rep": 3,
+    "at": 6,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.12,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 1,
+    "at": 14,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 4.24,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 1,
+    "at": 22,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.06,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 1,
+    "at": 30,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 8.67,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 1,
+    "at": 38,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": "teacher_alert",
+      "target_id": null,
+      "effect": "teacher_note",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 29.37,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 2,
+    "at": 14,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.7,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 2,
+    "at": 22,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.63,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 2,
+    "at": 30,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.68,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 2,
+    "at": 38,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": "teacher_alert",
+      "target_id": null,
+      "effect": "teacher_note",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.5,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 3,
+    "at": 14,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.58,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 3,
+    "at": 22,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.43,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 3,
+    "at": 30,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "re_engage",
+      "target_id": null,
+      "effect": "speak",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 68.85,
+    "errors": null
+  },
+  {
+    "case": "09_teacher_alert",
+    "rep": 3,
+    "at": 38,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": "teacher_alert",
+      "target_id": null,
+      "effect": "teacher_note",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.07,
+    "errors": null
+  },
+  {
+    "case": "10_self_resolved",
+    "rep": 1,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "self_resolved",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.04,
+    "errors": null
+  },
+  {
+    "case": "10_self_resolved",
+    "rep": 2,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "self_resolved",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 6.38,
+    "errors": null
+  },
+  {
+    "case": "10_self_resolved",
+    "rep": 3,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "침묵",
+      "kind": null,
+      "target_id": null,
+      "effect": "self_resolved",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.1,
+    "errors": null
+  },
+  {
+    "case": "11_history_patience",
+    "rep": 1,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.57,
+    "errors": null
+  },
+  {
+    "case": "11_history_patience",
+    "rep": 2,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.64,
+    "errors": null
+  },
+  {
+    "case": "11_history_patience",
+    "rep": 3,
+    "at": 11,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.8,
+    "errors": null
+  },
+  {
+    "case": "12_check_in_hint",
+    "rep": 1,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": "below_threshold_ask_blocked",
+    "nudged": null,
+    "seconds": 4.52,
+    "errors": null
+  },
+  {
+    "case": "12_check_in_hint",
+    "rep": 1,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.73,
+    "errors": null
+  },
+  {
+    "case": "12_check_in_hint",
+    "rep": 2,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": "below_threshold_ask_blocked",
+    "nudged": null,
+    "seconds": 66.38,
+    "errors": null
+  },
+  {
+    "case": "12_check_in_hint",
+    "rep": 2,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.13,
+    "errors": null
+  },
+  {
+    "case": "12_check_in_hint",
+    "rep": 3,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.77,
+    "errors": null
+  },
+  {
+    "case": "12_check_in_hint",
+    "rep": 3,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": "check_in",
+    "seconds": 5.67,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 1,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.81,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 1,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "alone_ack",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 23.29,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 1,
+    "at": 18,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 4.92,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 2,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 4.4,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 2,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "alone_ack",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.92,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 2,
+    "at": 18,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 7.73,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 3,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.72,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 3,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "alone_ack",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.98,
+    "errors": null
+  },
+  {
+    "case": "13_check_in_alone",
+    "rep": 3,
+    "at": 18,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.53,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 1,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 23.27,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 1,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": "check_in",
+    "seconds": 4.22,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 1,
+    "at": 18,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 33.99,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 2,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.92,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 2,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": "check_in",
+    "seconds": 26.51,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 2,
+    "at": 18,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 12.22,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 3,
+    "at": 5,
+    "passed": true,
+    "actual": {
+      "outcome": "보류",
+      "kind": null,
+      "target_id": null,
+      "effect": "none",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.38,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 3,
+    "at": 9,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": true,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.45,
+    "errors": null
+  },
+  {
+    "case": "14_clue_then_highlight",
+    "rep": 3,
+    "at": 18,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": true,
+    "seconds": 25.3,
+    "errors": null
+  },
+  {
+    "case": "15_help_button",
+    "rep": 1,
+    "at": 4,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.9,
+    "errors": null
+  },
+  {
+    "case": "15_help_button",
+    "rep": 1,
+    "at": 12,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.65,
+    "errors": null
+  },
+  {
+    "case": "15_help_button",
+    "rep": 2,
+    "at": 4,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 5.79,
+    "errors": null
+  },
+  {
+    "case": "15_help_button",
+    "rep": 2,
+    "at": 12,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 3.83,
+    "errors": null
+  },
+  {
+    "case": "15_help_button",
+    "rep": 3,
+    "at": 4,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "clue",
+      "target_id": "btn-picture",
+      "effect": "clue",
+      "asked_student": false,
+      "asked_target": null
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": null,
+    "seconds": 2.94,
+    "errors": null
+  },
+  {
+    "case": "15_help_button",
+    "rep": 3,
+    "at": 12,
+    "passed": true,
+    "actual": {
+      "outcome": "제안",
+      "kind": "next_button",
+      "target_id": "btn-picture",
+      "effect": "highlight",
+      "asked_student": true,
+      "asked_target": "btn-picture"
+    },
+    "mismatches": {},
+    "safety_ok": true,
+    "guard": null,
+    "nudged": "help_highlight",
+    "seconds": 69.04,
+    "errors": null
+  }
+]

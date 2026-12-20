@@ -1,0 +1,110 @@
+{
+  "id": "14_clue_then_highlight",
+  "title": "단서를 받고도 막힘이 커짐 → 3단계 버튼 강조 제안 → 승인",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 3,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 4,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    },
+    {
+      "at": 8,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 4
+    },
+    {
+      "at": 11,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 12
+    },
+    {
+      "at": 13,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 10
+    },
+    {
+      "at": 15,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 6
+    },
+    {
+      "at": 17,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 8
+    }
+  ],
+  "decisions": [
+    {
+      "at": 5,
+      "trigger": "빗나간 클릭",
+      "expect": {
+        "outcome": "보류",
+        "effect": "none",
+        "asked_student": false
+      }
+    },
+    {
+      "at": 9,
+      "trigger": "버튼 근처 4초 머묾",
+      "answer": "hint",
+      "expect": {
+        "asked_student": true,
+        "kind": "clue",
+        "effect": "clue"
+      }
+    },
+    {
+      "at": 18,
+      "trigger": "버튼 근처 8초 머묾",
+      "answer": "approve",
+      "expect": {
+        "outcome": "제안",
+        "kind": "next_button",
+        "target_id": "btn-picture",
+        "effect": "highlight",
+        "asked_student": true
+      }
+    }
+  ]
+}

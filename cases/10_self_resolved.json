@@ -1,0 +1,102 @@
+{
+  "id": "10_self_resolved",
+  "title": "묻는 사이 학생이 스스로 버튼을 누름 → 묻기 자동 취소",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 3,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 5,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 11
+    },
+    {
+      "at": 7,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 13
+    },
+    {
+      "at": 4,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    },
+    {
+      "at": 6,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 4
+    },
+    {
+      "at": 8,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 6
+    },
+    {
+      "at": 10,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 8
+    }
+  ],
+  "decisions": [
+    {
+      "at": 11,
+      "trigger": "버튼 근처 8초 머묾",
+      "answer": "self_resolved",
+      "during_ask_events": [
+        {
+          "at": 13,
+          "type": "click",
+          "id": "btn-picture",
+          "label": "그림"
+        },
+        {
+          "at": 13,
+          "type": "dom_state",
+          "preset": "picture_menu"
+        }
+      ],
+      "expect": {
+        "asked_student": true,
+        "asked_target": "btn-picture",
+        "effect": "self_resolved"
+      }
+    }
+  ]
+}

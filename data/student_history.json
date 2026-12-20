@@ -1,0 +1,15 @@
+{
+  "student_a_default": [
+    {
+      "date": "2026-12-19 20:51",
+      "completed": true,
+      "seconds": 35.3,
+      "asked": 0,
+      "approved": 0,
+      "rejected": 0,
+      "timeout": 0,
+      "self_resolved": 0,
+      "away_episodes": 6
+    }
+  ]
+}

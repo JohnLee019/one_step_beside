@@ -1,0 +1,76 @@
+{
+  "id": "09_teacher_alert",
+  "title": "3번 불러도 돌아오지 않음 → 교사 패널에 확인 필요",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 1,
+      "type": "attention",
+      "camera_on": true,
+      "face_present": true,
+      "facing_screen": true
+    },
+    {
+      "at": 3,
+      "type": "attention",
+      "camera_on": true,
+      "face_present": true,
+      "facing_screen": false
+    }
+  ],
+  "decisions": [
+    {
+      "at": 14,
+      "trigger": "화면을 보지 않음",
+      "expect": {
+        "kind": "re_engage",
+        "effect": "speak"
+      }
+    },
+    {
+      "at": 22,
+      "trigger": "화면을 보지 않음",
+      "expect": {
+        "kind": "re_engage",
+        "effect": "speak"
+      }
+    },
+    {
+      "at": 30,
+      "trigger": "화면을 보지 않음",
+      "expect": {
+        "kind": "re_engage",
+        "effect": "speak"
+      }
+    },
+    {
+      "at": 38,
+      "trigger": "화면을 보지 않음",
+      "expect": {
+        "kind": "teacher_alert",
+        "effect": "teacher_note"
+      }
+    }
+  ]
+}

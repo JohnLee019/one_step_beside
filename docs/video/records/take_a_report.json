@@ -1,0 +1,86 @@
+{
+  "facts": {
+    "student": "가상 학생 A",
+    "plan": "슬라이드에 사진 넣기",
+    "plan_source": "글",
+    "total_seconds": 55.7,
+    "completed": true,
+    "final_step": "사진 삽입 완료",
+    "time_by_step": [
+      {
+        "step": "홈 탭 열림",
+        "seconds": 4.9
+      },
+      {
+        "step": "홈 탭 열림",
+        "seconds": 2.4
+      },
+      {
+        "step": "삽입 탭 열림",
+        "seconds": 47.3
+      },
+      {
+        "step": "그림 메뉴 열림",
+        "seconds": 2.0
+      },
+      {
+        "step": "파일 선택 창 열림",
+        "seconds": 2.0
+      },
+      {
+        "step": "사진 선택됨",
+        "seconds": 2.0
+      },
+      {
+        "step": "사진 삽입 완료",
+        "seconds": 0.0
+      }
+    ],
+    "help": {
+      "asked_student": 2,
+      "student_requested_help": 0,
+      "answers": {
+        "힌트 받기": 1,
+        "승인": 1
+      },
+      "location_clues_given": 1,
+      "buttons_highlighted": 1,
+      "finished_without_help": false,
+      "stuck_points": {
+        "삽입 탭 열림 · btn-picture": 2
+      },
+      "holds": 2,
+      "silences": 1,
+      "guard_blocked_repeat_asks": 0
+    },
+    "attention": {
+      "camera_used": false,
+      "away_episodes": 0,
+      "longest_away_seconds": 0,
+      "reengage_spoken": 0,
+      "teacher_notes": []
+    },
+    "total_decisions": 5
+  },
+  "report": {
+    "headline": "사진 넣기를 55.7초 만에 완료, 삽입 탭에서 막힘",
+    "went_well": [
+      "홈 탭에서 삽입 탭으로 이동 과정을 진행함",
+      "사진 선택 및 삽입 단계를 완료함"
+    ],
+    "stuck_points": [
+      "삽입 탭 열림 단계의 그림 버튼에서 2번 막힘",
+      "위치 단서 1회 및 버튼 강조 1회 제공됨"
+    ],
+    "attention": "카메라를 사용하지 않아 시선 이탈은 측정되지 않음",
+    "next_class": [
+      "삽입 탭 및 그림 버튼 크기나 배치 조정",
+      "버튼 반응 대기 시간 조정"
+    ],
+    "praise_for_student": "사진을 잘 넣었어."
+  },
+  "guard": null,
+  "model": "google_genai:gemini-3.5-flash-lite",
+  "seconds": 7.79,
+  "created_at": "2026-12-20T17:19:00"
+}

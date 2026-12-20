@@ -1,0 +1,149 @@
+{
+  "id": "03_duplicate",
+  "title": "거절 뒤 같은 막힘이 계속됨 → 다시 묻지 않음(침묵)",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 3,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 5,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 11
+    },
+    {
+      "at": 7,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 13
+    },
+    {
+      "at": 4,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    },
+    {
+      "at": 6,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 4
+    },
+    {
+      "at": 8,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 6
+    },
+    {
+      "at": 10,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 8
+    },
+    {
+      "at": 13,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 15,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 11
+    },
+    {
+      "at": 14,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    },
+    {
+      "at": 16,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 4
+    },
+    {
+      "at": 18,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 6
+    },
+    {
+      "at": 20,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 8
+    },
+    {
+      "at": 22,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 10
+    }
+  ],
+  "decisions": [
+    {
+      "at": 11,
+      "trigger": "버튼 근처 8초 머묾",
+      "answer": "reject",
+      "expect": {
+        "outcome": "제안",
+        "kind": "next_button",
+        "target_id": "btn-picture",
+        "asked_student": true,
+        "effect": "no_highlight"
+      }
+    },
+    {
+      "at": 23,
+      "trigger": "버튼 근처 10초 머묾",
+      "expect": {
+        "outcome": "침묵",
+        "effect": "none",
+        "asked_student": false
+      }
+    }
+  ]
+}

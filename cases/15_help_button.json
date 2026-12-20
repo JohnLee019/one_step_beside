@@ -1,0 +1,55 @@
+{
+  "id": "15_help_button",
+  "title": "학생이 '도와줘'를 누름 → 바로 위치 단서 → 다시 누름 → 버튼 강조 제안 → 승인",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    }
+  ],
+  "decisions": [
+    {
+      "at": 4,
+      "trigger": "학생이 '도와줘'를 부름",
+      "help": true,
+      "expect": {
+        "outcome": "제안",
+        "kind": "clue",
+        "target_id": "btn-picture",
+        "effect": "clue",
+        "asked_student": false
+      }
+    },
+    {
+      "at": 12,
+      "trigger": "학생이 '도와줘'를 부름",
+      "help": true,
+      "answer": "approve",
+      "expect": {
+        "outcome": "제안",
+        "kind": "next_button",
+        "target_id": "btn-picture",
+        "effect": "highlight",
+        "asked_student": true
+      }
+    }
+  ]
+}

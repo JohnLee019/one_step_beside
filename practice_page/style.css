@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Malgun Gothic", system-ui, sans-serif; font-size: 13px; color: #222; background: #e9e9ec; }
+.layout { display: grid; grid-template-columns: 1fr 320px; height: 100vh; }
+
+/* ---- 편집기 ---- */
+.editor { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.planbar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #2f3a4a; color: #fff; }
+.planbar label, .planbar button { white-space: nowrap; flex-shrink: 0; }
+.plan-mic-state { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.planbar input { width: 260px; min-width: 120px; flex-shrink: 1; padding: 5px 8px; border: 0; border-radius: 3px; font-size: 14px; }
+.plan-start { padding: 5px 10px; border: 0; border-radius: 3px; background: #5b8def; color: #fff; cursor: pointer; }
+.plan-mic { padding: 5px 10px; border: 0; border-radius: 3px; background: #e8a33d; color: #fff; cursor: pointer; }
+.plan-mic.listening { background: #d9534f; }
+.plan-mic-state { font-size: 12px; color: #cfd8e6; }
+.plan-shown { margin-left: 8px; font-weight: bold; color: #ffd98a; }
+
+.tabs { display: flex; gap: 2px; padding: 4px 8px 0; background: #f3f3f5; border-bottom: 1px solid #ccc; }
+.tabs button { padding: 4px 12px; border: 1px solid transparent; border-bottom: 0; background: none; font-size: 13px; cursor: pointer; }
+.tabs button.active { background: #fff; border-color: #ccc; border-radius: 3px 3px 0 0; margin-bottom: -1px; }
+
+.ribbon { position: relative; background: #fff; border-bottom: 1px solid #ccc; padding: 6px 8px; min-height: 64px; }
+.group { position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-bottom: 14px; }
+.group[hidden] { display: none; }
+.group > button { padding: 4px 7px; min-width: 34px; border: 1px solid transparent; border-radius: 2px; background: none; font-size: 12px; cursor: pointer; }
+.group > button:hover, .menu button:hover, .tabs button:hover { background: #e6eefc; border-color: #c4d4f4; }
+.group-name { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 10px; color: #888; }
+.menu { position: absolute; top: 30px; left: 30px; z-index: 5; display: flex; flex-direction: column; background: #fff; border: 1px solid #bbb; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+.menu[hidden] { display: none; }
+.menu button { padding: 5px 16px; border: 1px solid transparent; background: none; text-align: left; font-size: 12px; cursor: pointer; }
+
+.workspace { flex: 1; display: flex; min-height: 0; }
+.thumbs { width: 90px; padding: 10px; background: #f6f6f8; border-right: 1px solid #ddd; }
+.thumb { width: 64px; height: 36px; border: 1px solid #bbb; background: #fff; font-size: 10px; padding: 2px; }
+.thumb.active { border: 2px solid #c55a11; }
+.slide-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.slide { width: 640px; height: 360px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.2); padding: 24px; display: flex; flex-direction: column; align-items: center; }
+.slide-title { margin: 0 0 12px; font-size: 26px; }
+.slide-photo { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; border: 2px dashed #ddd; color: #aaa; }
+.slide-photo:empty::after { content: "사진을 넣을 자리"; }
+.slide-photo img { max-height: 230px; }
+.slide-photo.filled { border: 0; }
+
+.dialog-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.dialog-backdrop[hidden] { display: none; }
+.dialog { width: 460px; background: #fff; border: 1px solid #999; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.dialog-title { padding: 8px 12px; background: #f0f0f0; border-bottom: 1px solid #ddd; }
+.files { display: flex; gap: 10px; padding: 14px; }
+.file { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 120px; padding: 6px; border: 1px solid transparent; background: none; cursor: pointer; font-size: 11px; }
+.file img { width: 100px; height: 70px; object-fit: cover; }
+.file:hover { background: #e6eefc; }
+.file.selected { background: #cfe0fb; border-color: #7aa3e6; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 6px; padding: 8px 12px; border-top: 1px solid #ddd; }
+.dialog-actions button { padding: 4px 14px; font-size: 12px; }
+
+/* ---- 강조 (기본: 깜빡이지 않음) ---- */
+.hl { outline: 4px solid #ff8a00 !important; outline-offset: 3px; position: relative; z-index: 6; }
+.hl.blink { animation: hlblink 1.2s ease-in-out infinite; }
+@keyframes hlblink { 50% { outline-color: rgba(255,138,0,.25); } }
+
+/* ---- 승인 묻기 ---- */
+.ask { position: absolute; left: max(50%, 408px); bottom: 24px; transform: translateX(-50%); z-index: 20; width: 520px; padding: 18px 22px; background: #fffbe8; border: 2px solid #e0b100; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.2); text-align: center; }
+.ask[hidden] { display: none; }
+.ask-text { font-size: 24px; font-weight: bold; margin-bottom: 8px; }
+.ask-help { font-size: 14px; }
+.ask-meta { margin-top: 6px; font-size: 12px; color: #666; }
+kbd { padding: 1px 6px; border: 1px solid #aaa; border-radius: 3px; background: #fff; }
+.ask-choices { margin: 8px 0 2px; }
+.ask-choices[hidden], #ask-help-approve[hidden] { display: none; }
+.choice { margin: 4px 8px; padding: 12px 22px; font-size: 18px; border: 2px solid #c99a00; border-radius: 10px; background: #fff; cursor: pointer; }
+.choice:hover { background: #fff1c2; }
+
+/* 위치 단서 (정답 버튼은 짚지 않음) */
+.clue { pointer-events: none; position: absolute; top: 150px; left: 50%; transform: translateX(-50%); z-index: 19; max-width: 620px; padding: 10px 18px; background: #eef6ff; border: 2px solid #7aa3e6; border-radius: 10px; font-size: 17px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.clue[hidden] { display: none; }
+
+/* 집중 이탈 알림 띠 (깜빡이지 않음) */
+/* 계획 입력칸·리본을 가리지 않도록 리본 아래에 띄운다 */
+.attn-banner { pointer-events: none; position: absolute; left: 50%; transform: translateX(-50%); top: 150px; z-index: 21; padding: 12px 28px; border-radius: 10px; white-space: nowrap; text-align: center; font-size: 22px; font-weight: bold; background: #fff4e0; border-bottom: 3px solid #e0a040; }
+.attn-banner[hidden] { display: none; }
+
+/* 내 얼굴 화면 (Zoom처럼 구석에 작게) */
+.facecam { position: absolute; right: 14px; bottom: 14px; z-index: 18; width: 232px; background: #1e2330; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.3); color: #fff; font-size: 12px; }
+.facecam[hidden] { display: none; }
+.facecam-view { position: relative; width: 232px; height: 174px; background: #111; }
+.facecam-view video, .facecam-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.facecam-state { position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 4px; background: rgba(0,0,0,.6); font-weight: bold; }
+.facecam-bar { display: flex; align-items: center; gap: 5px; padding: 5px 7px; }
+.facecam-bar button { padding: 2px 6px; font-size: 11px; border: 0; border-radius: 4px; background: #3a4255; color: #fff; cursor: pointer; }
+.facecam-bar button:hover { background: #4b5570; }
+.facecam-label { flex: 1; }
+.facecam-dot { width: 10px; height: 10px; border-radius: 50%; background: #888; }
+.facecam-dot.look { background: #33c26b; }
+.facecam-dot.away { background: #f0a030; }
+.facecam-dot.none { background: #e05050; }
+.facecam.collapsed { width: auto; }
+.facecam.collapsed .facecam-view, .facecam.collapsed #cam-calibrate { display: none; }
+.cam-status { color: #555; }
+/* 도와줘 버튼: 커서를 멈추기 어려워도 누를 수 있게 크게, 늘 같은 자리에 */
+.help-btn { position: absolute; left: 12px; bottom: 14px; z-index: 18; width: 124px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 3px solid #2f7d4f; border-radius: 16px; background: #e9f8ec; color: #1d5a36; font: inherit; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.help-btn:hover { background: #d6f1dd; }
+.help-btn:disabled { opacity: .7; cursor: default; }
+.help-icon { font-size: 28px; line-height: 1; }
+.help-btn kbd { font-size: 11px; font-weight: normal; }
+.toast { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); z-index: 20; padding: 8px 14px; background: #333; color: #fff; border-radius: 6px; }
+.toast[hidden] { display: none; }
+.done { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); z-index: 20; padding: 18px 28px; font-size: 22px; background: #e9f8ec; border: 2px solid #3b9b4f; border-radius: 10px; }
+.done[hidden] { display: none; }
+
+/* ---- 교사 패널 ---- */
+.teacher { overflow-y: auto; padding: 10px 12px; background: #fafafa; border-left: 1px solid #ccc; font-size: 12px; }
+.teacher h3 { margin: 0 0 8px; }
+.teacher h4 { margin: 14px 0 6px; }
+.row { display: flex; align-items: center; gap: 6px; margin: 5px 0; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #bbb; }
+.dot.on { background: #2fa84f; }
+.cam video { width: 120px; border-radius: 4px; transform: scaleX(-1); }
+.thinking { color: #5b6fd6; }
+.thinking[hidden] { display: none; }
+.report { margin: 8px 0; padding: 8px 10px; background: #fff; border: 1px solid #b9d7c0; border-left: 4px solid #3b9b4f; border-radius: 4px; line-height: 1.5; }
+.report[hidden] { display: none; }
+.report h1 { font-size: 14px; margin: 0 0 6px; }
+.report h2 { font-size: 12px; margin: 8px 0 2px; color: #2f6f3f; }
+.report ul { margin: 0; padding-left: 16px; }
+.report blockquote { margin: 4px 0; padding-left: 8px; border-left: 3px solid #e8a33d; }
+.count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #d9534f; color: #fff; text-align: center; }
+.notes, .log { list-style: none; margin: 0; padding: 0; }
+.notes li { padding: 6px; margin-bottom: 4px; background: #fdecea; border-left: 3px solid #d9534f; }
+.log li { padding: 6px; margin-bottom: 5px; background: #fff; border: 1px solid #e3e3e3; border-radius: 4px; }
+.log .head { display: flex; gap: 6px; align-items: center; }
+.badge { padding: 1px 6px; border-radius: 3px; color: #fff; font-weight: bold; }
+.badge.제안 { background: #e08a00; }
+.badge.보류 { background: #5b6fd6; }
+.badge.침묵 { background: #888; }
+.log .trig { color: #888; }
+.log .msg { margin-top: 3px; font-weight: bold; }
+.log .ev { margin: 3px 0 0 14px; padding: 0; color: #555; }
+.log .meta { margin-top: 3px; color: #999; }

@@ -1,0 +1,70 @@
+{
+  "id": "12_check_in_hint",
+  "title": "보류가 이어짐 → 확인 질문 → '힌트 받기' → 위치 단서 (버튼 이름·강조 없음)",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 3,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 4,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    },
+    {
+      "at": 8,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 4
+    }
+  ],
+  "decisions": [
+    {
+      "at": 5,
+      "trigger": "빗나간 클릭",
+      "expect": {
+        "outcome": "보류",
+        "effect": "none",
+        "asked_student": false
+      }
+    },
+    {
+      "at": 9,
+      "trigger": "버튼 근처 4초 머묾",
+      "answer": "hint",
+      "expect": {
+        "asked_student": true,
+        "kind": "clue",
+        "effect": "clue"
+      }
+    }
+  ]
+}

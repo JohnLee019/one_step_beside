@@ -1,0 +1,53 @@
+{
+  "id": "04_hold",
+  "title": "막힘 신호가 기준에 못 미침 → 보류",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 3,
+      "type": "near_miss_click",
+      "nearest": "btn-picture",
+      "label": "그림",
+      "distance_px": 9
+    },
+    {
+      "at": 4,
+      "type": "hover_dwell",
+      "near": "btn-picture",
+      "label": "그림",
+      "dwell_s": 2
+    }
+  ],
+  "decisions": [
+    {
+      "at": 5,
+      "trigger": "빗나간 클릭",
+      "expect": {
+        "outcome": "보류",
+        "effect": "none",
+        "asked_student": false
+      }
+    }
+  ]
+}

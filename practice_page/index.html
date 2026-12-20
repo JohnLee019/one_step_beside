@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>슬라이드 연습 — 사진 넣기</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="layout">
+  <main class="editor" id="editor">
+    <!-- 계획 입력 -->
+    <form class="planbar" id="plan-form">
+      <label for="plan-input">오늘 할 일</label>
+      <input id="plan-input" placeholder="예: 슬라이드에 사진 넣기" autocomplete="off">
+      <button type="button" class="plan-mic" id="plan-mic" title="말로 계획 말하기 (F2)">🎤 말하기 (F2)</button>
+      <button type="submit" class="plan-start">시작 (Enter)</button>
+      <span class="plan-mic-state" id="plan-mic-state"></span>
+      <span class="plan-shown" id="plan-shown"></span>
+    </form>
+
+    <!-- 리본 -->
+    <nav class="tabs" id="tabs">
+      <button data-btn id="tab-file" data-tab="file">파일</button>
+      <button data-btn id="tab-home" data-tab="home" class="active">홈</button>
+      <button data-btn id="tab-insert" data-tab="insert">삽입</button>
+      <button data-btn id="tab-design" data-tab="design">디자인</button>
+      <button data-btn id="tab-view" data-tab="view">보기</button>
+    </nav>
+    <section class="ribbon" id="ribbon">
+      <div class="group" data-panel="home">
+        <button data-btn id="btn-new-slide">새 슬라이드</button>
+        <button data-btn id="btn-paste">붙여넣기</button>
+        <button data-btn id="btn-bold"><b>가</b></button>
+        <button data-btn id="btn-italic"><i>가</i></button>
+        <button data-btn id="btn-align">가운데</button>
+        <span class="group-name">홈</span>
+      </div>
+      <div class="group" data-panel="insert" hidden>
+        <button data-btn id="btn-table">표</button>
+        <button data-btn id="btn-picture">그림</button>
+        <button data-btn id="btn-shape">도형</button>
+        <button data-btn id="btn-icon">아이콘</button>
+        <button data-btn id="btn-textbox">텍스트 상자</button>
+        <button data-btn id="btn-chart">차트</button>
+        <span class="group-name">삽입</span>
+        <div class="menu" id="picture-menu" hidden>
+          <button data-btn id="btn-from-device">이 디바이스</button>
+          <button data-btn id="btn-stock">스톡 이미지</button>
+          <button data-btn id="btn-online">온라인 그림</button>
+        </div>
+      </div>
+      <div class="group" data-panel="design" hidden>
+        <button data-btn id="btn-theme-1">테마 1</button>
+        <button data-btn id="btn-theme-2">테마 2</button>
+        <button data-btn id="btn-bg">배경 서식</button>
+        <span class="group-name">디자인</span>
+      </div>
+      <div class="group" data-panel="view" hidden>
+        <button data-btn id="btn-normal">기본</button>
+        <button data-btn id="btn-sorter">여러 슬라이드</button>
+        <span class="group-name">보기</span>
+      </div>
+      <div class="group" data-panel="file" hidden>
+        <button data-btn id="btn-save">저장</button>
+        <button data-btn id="btn-export">내보내기</button>
+        <span class="group-name">파일</span>
+      </div>
+    </section>
+
+    <!-- 작업 영역 -->
+    <div class="workspace">
+      <aside class="thumbs"><div class="thumb active">1</div></aside>
+      <div class="slide-wrap">
+        <div class="slide" id="slide">
+          <h2 class="slide-title">나의 여행 사진</h2>
+          <div class="slide-photo" id="slide-photo"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 가짜 파일 선택 창 -->
+    <div class="dialog-backdrop" id="file-dialog" hidden>
+      <div class="dialog" role="dialog" aria-label="사진 선택">
+        <div class="dialog-title">사진 선택</div>
+        <div class="files">
+          <button data-btn id="img-sample-1" class="file"><img src="/static/assets/sample1.svg" alt=""><span>산.svg</span></button>
+          <button data-btn id="img-sample-2" class="file"><img src="/static/assets/sample2.svg" alt=""><span>바다.svg</span></button>
+          <button data-btn id="img-sample-3" class="file"><img src="/static/assets/sample3.svg" alt=""><span>꽃.svg</span></button>
+        </div>
+        <div class="dialog-actions">
+          <button data-btn id="btn-dialog-insert" disabled>삽입</button>
+          <button data-btn id="btn-dialog-cancel">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 승인 묻기 / 확인 질문 -->
+    <div class="ask" id="ask" hidden>
+      <div class="ask-text" id="ask-text"></div>
+      <div class="ask-help" id="ask-help-approve">말로 <b>“응”</b> / <b>“아니”</b> &nbsp;또는&nbsp; <kbd>Enter</kbd> 응 · <kbd>Esc</kbd> 아니</div>
+      <div class="ask-choices" id="ask-choices" hidden>
+        <button type="button" class="choice" id="choice-hint"><kbd>1</kbd> 힌트 받기</button>
+        <button type="button" class="choice" id="choice-alone"><kbd>2</kbd> 혼자 할게</button>
+        <div class="ask-help">말로 <b>“힌트”</b> / <b>“혼자”</b> 라고 해도 돼요</div>
+      </div>
+      <div class="ask-meta"><span id="ask-mic"></span> <span id="ask-timer"></span></div>
+    </div>
+    <div class="clue" id="clue" hidden><span class="clue-icon">💡</span> <span id="clue-text"></span></div>
+    <div class="attn-banner" id="attn-banner" hidden>👀 <span id="attn-text">우리 다시 해볼까?</span></div>
+
+    <!-- 내 얼굴 (Zoom처럼 구석에 작게) -->
+    <div class="facecam" id="facecam" hidden>
+      <div class="facecam-view" id="facecam-view">
+        <video id="cam" playsinline muted></video>
+        <canvas id="cam-overlay"></canvas>
+        <div class="facecam-state" id="cam-state">카메라 준비 중…</div>
+      </div>
+      <div class="facecam-bar">
+        <span class="facecam-dot" id="cam-dot"></span>
+        <span class="facecam-label" id="cam-label">집중 확인</span>
+        <button type="button" id="cam-calibrate" title="화면 가운데를 3초 바라보면 이 사람에게 맞춰요">보정</button>
+        <button type="button" id="cam-hide" title="얼굴 화면 숨기기 (H)">숨기기 (H)</button>
+      </div>
+    </div>
+    <!-- 학생이 언제든 직접 부르는 도움 -->
+    <button type="button" class="help-btn" id="help-btn" title="도움 받기 (F4)"><span class="help-icon">🙋</span><span id="help-label">도와줘</span><kbd>F4</kbd></button>
+    <div class="toast" id="toast" hidden></div>
+    <div class="done" id="done" hidden>잘했어! 사진을 넣었어.</div>
+  </main>
+
+  <!-- 교사 패널 -->
+  <aside class="teacher" id="teacher">
+    <h3>교사 패널</h3>
+    <div class="row"><span class="dot" id="conn-dot"></span><span id="conn-text">연결 중…</span></div>
+    <label class="row">프로필
+      <select id="profile-select"></select>
+    </label>
+    <label class="row"><input type="checkbox" id="camera-toggle"> 카메라로 집중 확인 (영상은 저장·전송 안 함)</label>
+    <div class="row cam-status" id="cam-status"></div>
+    <label class="row"><input type="checkbox" id="help-voice"> “도와줘” 말로 부르기 (켜 두는 동안 소리가 Google로 전송됨)</label>
+    <label class="row"><input type="checkbox" id="sim-away"> 시연용: 화면 안 봄 흉내</label>
+    <label class="row"><input type="checkbox" id="tremor-toggle"> 시연용: 손떨림 흉내 (클릭이 빗나감)</label>
+    <div class="row thinking" id="thinking" hidden>에이전트가 살펴보는 중…</div>
+    <div class="row"><button type="button" id="report-btn">연습 보고서 만들기</button>
+      <span class="thinking" id="report-thinking" hidden>보고서 쓰는 중…</span></div>
+    <div class="report" id="report" hidden></div>
+    <h4>확인 필요 <span class="count" id="note-count">0</span></h4>
+    <ul class="notes" id="notes"></ul>
+    <h4>에이전트 판단 기록</h4>
+    <ul class="log" id="log"></ul>
+  </aside>
+</div>
+<script src="/static/app.js"></script>
+<script type="module" src="/static/attention.js"></script>
+</body>
+</html>

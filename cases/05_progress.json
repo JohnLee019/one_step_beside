@@ -1,0 +1,55 @@
+{
+  "id": "05_progress",
+  "title": "계획대로 순조롭게 진행 중 → 침묵",
+  "events": [
+    {
+      "at": 0,
+      "type": "plan",
+      "text": "슬라이드에 사진 넣기",
+      "source": "text"
+    },
+    {
+      "at": 0.5,
+      "type": "dom_state",
+      "preset": "home"
+    },
+    {
+      "at": 2,
+      "type": "click",
+      "id": "tab-insert",
+      "label": "삽입"
+    },
+    {
+      "at": 2,
+      "type": "dom_state",
+      "preset": "insert"
+    },
+    {
+      "at": 4,
+      "type": "click",
+      "id": "btn-picture",
+      "label": "그림"
+    },
+    {
+      "at": 4,
+      "type": "dom_state",
+      "preset": "picture_menu"
+    },
+    {
+      "at": 9,
+      "type": "idle",
+      "idle_s": 5
+    }
+  ],
+  "decisions": [
+    {
+      "at": 9,
+      "trigger": "5초 동안 진행 없음",
+      "expect": {
+        "outcome": "침묵",
+        "effect": "none",
+        "asked_student": false
+      }
+    }
+  ]
+}

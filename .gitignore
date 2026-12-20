@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# local run logs (submitted ones are kept)
+runs/*
+!runs/submitted/
+
+# 영상 원본 녹화 (용량이 커서 제출에서 제외)
+docs/video/takes/
+
+# 실행에 필요 없는 개인 작업 파일 (PC에는 그대로 둠)
+.claude/
+docs/old/
+docs/video_script.md
+docs/video/README.md
+docs/explanation.html
+docs/explanation_template.html
+docs/assets/
+scripts/build_doc.py
+scripts/spike.py
+scripts/quick_check.py
+scripts/video/
+
+# 만든 제출용 ZIP
+제출/
